@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CogniTrack Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#dbe1ff",
+                        "primary-container": "#2563eb",
+                        "on-surface": "#191b23",
+                        "on-secondary-container": "#54647a",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-surface-variant": "#434655",
+                        "primary": "#004ac6",
+                        "inverse-surface": "#2e3039",
+                        "tertiary-container": "#bc4800",
+                        "surface-container": "#ededf9",
+                        "secondary-fixed": "#d3e4fe",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-container-highest": "#e1e2ed",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d9d9e5",
+                        "on-tertiary-fixed": "#360f00",
+                        "on-primary-container": "#eeefff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "secondary": "#505f76",
+                        "inverse-primary": "#b4c5ff",
+                        "background": "#faf8ff",
+                        "surface-bright": "#faf8ff",
+                        "on-background": "#191b23",
+                        "inverse-on-surface": "#f0f0fb",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#0053db",
+                        "surface-variant": "#e1e2ed",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-high": "#e7e7f3",
+                        "on-tertiary-container": "#ffede6",
+                        "secondary-container": "#d0e1fb",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#943700",
+                        "on-primary-fixed": "#00174b",
+                        "outline": "#737686",
+                        "on-secondary-fixed": "#0b1c30",
+                        "surface-container-low": "#f3f3fe",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-secondary": "#ffffff",
+                        "surface": "#faf8ff",
+                        "outline-variant": "#c3c6d7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit-2": "8px",
+                        "unit-8": "32px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "unit-6": "24px",
+                        "unit-1": "4px",
+                        "unit-4": "16px",
+                        "base": "4px",
+                        "unit-16": "64px",
+                        "unit-12": "48px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Manrope"],
+                        "caption": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "h3": ["Manrope"],
+                        "label-md": ["Inter"],
+                        "h1": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "h3": ["24px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-layering {
+            background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(243,243,254,1) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-surface antialiased min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 shadow-[0_4px_15px_rgba(0,0,0,0.04)] fixed top-0 sticky z-50 docked full-width">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-screen-md mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400" data-icon="school">school</span>
+<span class="font-manrope antialiased text-xl font-extrabold tracking-tight text-blue-600 dark:text-blue-400">CogniTrack</span>
+</div>
+<div class="active:scale-95 transition-transform duration-200">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-bold overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional and clean studio headshot of a young adult male with a friendly and intelligent expression. He is set against a soft, neutral grey background that complements a modern minimalist UI. The lighting is crisp and clear, highlighting a professional yet approachable persona suitable for a high-end educational technology platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUEODfb94WNhudF5MbFNjMFnMsek0_4x91vUCNfjfgBxzdNLcGvi-nj6zs91TFVKHbtPU_KGmaVjVLM7WJomAfBdTTlIwyfPvn8VImTiOKCn_Irqr6hVheyOgIFiPFiPXX83IFl0aiH7ZLQBfcDmSA1XzeVzyUg7Z7TkpXdiMtC4Hsrx-QFPP8dLYx3ZbnMsKLBqA2nh3dLr3ayvuGkL9P_UD7Q9JHlzFr9HYJsCo0642JGuVJWaElqLWlo6SJE8G3-mtDPSTPq6SI"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-screen-md mx-auto px-6 pt-unit-8 pb-32">
+<!-- Welcome Section -->
+<section class="mb-unit-12">
+<h1 class="font-h1 text-h1 text-on-surface mb-unit-1">Welcome back, Alex</h1>
+<p class="font-body-md text-on-surface-variant">Ready to sharpen your focus today?</p>
+</section>
+<!-- Bento Grid Stats -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-unit-12">
+<!-- Retention Score (Circular Progress) -->
+<div class="bg-white p-unit-6 rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.04)] flex flex-col items-center justify-center text-center">
+<h3 class="font-h3 text-h3 mb-unit-4">Retention Score</h3>
+<div class="relative w-32 h-32 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-highest" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="54.6" stroke-width="8"></circle>
+</svg>
+<span class="absolute font-h2 text-h2 text-primary">85%</span>
+</div>
+<p class="font-caption text-caption text-on-secondary-container mt-unit-4">You're in the top 5% of learners this week.</p>
+</div>
+<!-- Daily Streak Organism -->
+<div class="bg-white p-unit-6 rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-center mb-unit-4">
+<h3 class="font-h3 text-h3">Daily Streak</h3>
+<span class="material-symbols-outlined text-orange-500" data-icon="local_fire_department" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div class="flex justify-between gap-2">
+<div class="flex flex-col items-center gap-2">
+<span class="text-[10px] font-bold text-outline uppercase">M</span>
+<div class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center text-xs">✓</div>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="text-[10px] font-bold text-outline uppercase">T</span>
+<div class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center text-xs">✓</div>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="text-[10px] font-bold text-outline uppercase">W</span>
+<div class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center text-xs">✓</div>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="text-[10px] font-bold text-outline uppercase">T</span>
+<div class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center text-xs">✓</div>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="text-[10px] font-bold text-outline uppercase">F</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-outline flex items-center justify-center text-xs">5</div>
+</div>
+<div class="flex flex-col items-center gap-2 opacity-40">
+<span class="text-[10px] font-bold text-outline uppercase">S</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-low border border-outline-variant"></div>
+</div>
+<div class="flex flex-col items-center gap-2 opacity-40">
+<span class="text-[10px] font-bold text-outline uppercase">S</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-low border border-outline-variant"></div>
+</div>
+</div>
+</div>
+<div class="mt-unit-6 p-unit-2 bg-primary-fixed text-on-primary-fixed-variant rounded-lg text-center font-label-md">
+                    12 Day Master Streak
+                </div>
+</div>
+</div>
+<!-- Today's Reviews Micro-Quiz Cards -->
+<section class="mb-unit-12">
+<div class="flex justify-between items-end mb-unit-6">
+<h3 class="font-h3 text-h3">Today's Reviews</h3>
+<a class="text-primary font-label-md hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-unit-4">
+<div class="bg-white p-unit-4 rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.04)] flex items-center gap-gutter border-l-4 border-primary hover:shadow-[0_8px_20px_rgba(0,0,0,0.06)] transition-all">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="neurology">neurology</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-on-surface text-lg">Neuroplasticity Basics</h4>
+<p class="font-caption text-caption text-on-surface-variant">10 Questions • 5 mins</p>
+</div>
+<button class="bg-primary-container text-on-primary-container px-unit-4 py-unit-2 rounded-lg font-label-md active:scale-95 transition-transform">Start</button>
+</div>
+<div class="bg-white p-unit-4 rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.04)] flex items-center gap-gutter border-l-4 border-tertiary-container hover:shadow-[0_8px_20px_rgba(0,0,0,0.06)] transition-all">
+<div class="w-12 h-12 rounded-lg bg-tertiary-container/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-on-surface text-lg">Renaissance Art History</h4>
+<p class="font-caption text-caption text-on-surface-variant">15 Questions • 8 mins</p>
+</div>
+<button class="bg-surface-container-highest text-on-surface px-unit-4 py-unit-2 rounded-lg font-label-md active:scale-95 transition-transform">Review</button>
+</div>
+</div>
+</section>
+<!-- Recently Uploaded Reviewers -->
+<section class="mb-unit-12">
+<h3 class="font-h3 text-h3 mb-unit-6">Recently Uploaded Reviewers</h3>
+<div class="flex gap-unit-4 overflow-x-auto pb-4 -mx-2 px-2 scrollbar-hide">
+<div class="min-w-[240px] bg-white rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="h-24 bg-gradient-to-r from-primary to-primary-container p-unit-4">
+<span class="material-symbols-outlined text-white/50 text-4xl" data-icon="description">description</span>
+</div>
+<div class="p-unit-4">
+<h4 class="font-label-md text-on-surface">Modern Economics.pdf</h4>
+<p class="text-[10px] text-outline mt-1">Processed 2h ago</p>
+<div class="mt-unit-4 flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200"></div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-300"></div>
+</div>
+<span class="text-[10px] text-outline">Shared with 2 collaborators</span>
+</div>
+</div>
+</div>
+<div class="min-w-[240px] bg-white rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="h-24 bg-gradient-to-r from-tertiary to-tertiary-container p-unit-4">
+<span class="material-symbols-outlined text-white/50 text-4xl" data-icon="video_library">video_library</span>
+</div>
+<div class="p-unit-4">
+<h4 class="font-label-md text-on-surface">Calculus Lecture 4.mp4</h4>
+<p class="text-[10px] text-outline mt-1">Processed 5h ago</p>
+<div class="mt-unit-4 flex items-center gap-2">
+<span class="text-[10px] text-outline">Generating flashcards...</span>
+<div class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></div>
+</div>
+</div>
+</div>
+<div class="min-w-[240px] bg-white rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="h-24 bg-gradient-to-r from-secondary to-on-secondary-container p-unit-4">
+<span class="material-symbols-outlined text-white/50 text-4xl" data-icon="audio_file">audio_file</span>
+</div>
+<div class="p-unit-4">
+<h4 class="font-label-md text-on-surface">Medical Terminology.m4a</h4>
+<p class="text-[10px] text-outline mt-1">Processed Yesterday</p>
+<div class="mt-unit-4 flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-xs" data-icon="check_circle">check_circle</span>
+<span class="text-[10px] font-bold">Ready to Quiz</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-[0_-4px_15px_rgba(0,0,0,0.04)]">
+<div class="flex justify-around items-center w-full px-4 py-3 pb-safe max-w-screen-md mx-auto">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 rounded-xl px-3 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-manrope text-[10px] font-semibold tracking-wide uppercase">Home</span>
+</a>
+<!-- Quiz -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-blue-500 dark:hover:text-blue-300 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span class="font-manrope text-[10px] font-semibold tracking-wide uppercase">Quiz</span>
+</a>
+<!-- Insights -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-blue-500 dark:hover:text-blue-300 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-manrope text-[10px] font-semibold tracking-wide uppercase">Insights</span>
+</a>
+<!-- Alerts -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-blue-500 dark:hover:text-blue-300 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-manrope text-[10px] font-semibold tracking-wide uppercase">Alerts</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-blue-500 dark:hover:text-blue-300 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-manrope text-[10px] font-semibold tracking-wide uppercase">Profile</span>
+</a>
+</div>
+</nav>
+<!-- FAB (Only on Home) -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-primary-container text-white rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined text-2xl" data-icon="add">add</span>
+</button>
+</body></html>

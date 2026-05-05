@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CogniTrack Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e1e2ed",
+                    "secondary-fixed": "#d3e4fe",
+                    "on-primary-container": "#eeefff",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "surface-tint": "#0053db",
+                    "on-secondary-fixed": "#0b1c30",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "primary": "#004ac6",
+                    "tertiary-container": "#bc4800",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#434655",
+                    "inverse-surface": "#2e3039",
+                    "on-primary-fixed": "#00174b",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f0f0fb",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "surface-variant": "#e1e2ed",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#faf8ff",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "surface-container": "#ededf9",
+                    "tertiary": "#943700",
+                    "primary-container": "#2563eb",
+                    "error": "#ba1a1a",
+                    "outline": "#737686",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#54647a",
+                    "surface-container-low": "#f3f3fe",
+                    "on-surface": "#191b23",
+                    "on-tertiary-container": "#ffede6",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-tertiary-fixed": "#360f00",
+                    "background": "#faf8ff",
+                    "surface-container-high": "#e7e7f3",
+                    "on-background": "#191b23",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#ffdbcd",
+                    "primary-fixed": "#dbe1ff",
+                    "surface": "#faf8ff",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c3c6d7",
+                    "secondary-container": "#d0e1fb",
+                    "secondary": "#505f76",
+                    "inverse-primary": "#b4c5ff",
+                    "surface-dim": "#d9d9e5",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "unit-16": "64px",
+                    "base": "4px",
+                    "unit-4": "16px",
+                    "unit-1": "4px",
+                    "container-max": "1280px",
+                    "unit-2": "8px",
+                    "unit-8": "32px",
+                    "unit-6": "24px",
+                    "unit-12": "48px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "h1": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "h2": ["Manrope"],
+                    "h3": ["Manrope"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "caption": ["12px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h3": ["24px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .graph-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 0;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 shadow-[0_4px_15px_rgba(0,0,0,0.04)] fixed top-0 sticky z-50 w-full">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-screen-md mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400" data-icon="school">school</span>
+<h1 class="text-xl font-extrabold tracking-tight text-blue-600 dark:text-blue-400 font-manrope antialiased">CogniTrack</h1>
+</div>
+<div class="active:scale-95 transition-transform duration-200">
+<div class="w-10 h-10 rounded-full bg-surface-container-high border-2 border-primary-container overflow-hidden">
+<img alt="User Profile" data-alt="A professional high-resolution headshot of a young adult with a friendly expression, captured with soft, natural studio lighting against a clean, neutral background. The aesthetic is modern and professional, utilizing a soft focus effect on the background to emphasize the clarity of the subject, aligning with the minimalist blue theme of the CogniTrack platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGRQ1qMSJ1DZQpOVBDXvRtGpgFNZone_4-XMxMZszTR13Hr6Tm2CcgKHkJ-i3aQpYuwR-nqIBroXkKmj3RAwYPXexUjPYWRLvtzCeS3m7Y7AVmxA1RWBBat5DGQ4Q3BUEbRVrnfTouSgCzUKvCVZv7HIMGbDZW0O4ka5qM5AFzP92I6AZYkBOvj0uBfze3m5s5CKDVmrKPbqrWPyV5vqDqzR-Ky7Lx_hmO-jM8n9TzZM1YWy3yEBsuuVeM4LzW7VEE7yEe_mlfgqMb"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-screen-md mx-auto px-6 mt-8">
+<!-- Dashboard Header -->
+<div class="mb-12">
+<h2 class="font-h2 text-h2 text-on-surface mb-2">Learning Insights</h2>
+<p class="font-body-md text-on-surface-variant">Your retention rate is up <span class="text-primary font-semibold">12%</span> this week.</p>
+</div>
+<!-- Retention Line Chart Card -->
+<section class="bg-surface-container-lowest rounded-xl p-unit-6 shadow-[0_4px_15px_rgba(0,0,0,0.04)] mb-12">
+<div class="flex justify-between items-end mb-8">
+<div>
+<p class="font-caption text-on-surface-variant uppercase tracking-wider mb-1">Knowledge Retention</p>
+<h3 class="font-h3 text-h3 text-on-surface">84.2%</h3>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 text-label-md font-label-md rounded-lg bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-colors">W</button>
+<button class="px-3 py-1 text-label-md font-label-md rounded-lg bg-primary text-on-primary shadow-sm transition-colors">M</button>
+<button class="px-3 py-1 text-label-md font-label-md rounded-lg bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-colors">Y</button>
+</div>
+</div>
+<!-- Minimalist Line Graph SVG -->
+<div class="relative w-full h-48 mb-4">
+<svg class="w-full h-full preserve-3d" viewbox="0 0 400 100">
+<!-- Subtle Grid Lines -->
+<line stroke="#E2E8F0" stroke-width="0.5" x1="0" x2="400" y1="20" y2="20"></line>
+<line stroke="#E2E8F0" stroke-width="0.5" x1="0" x2="400" y1="50" y2="50"></line>
+<line stroke="#E2E8F0" stroke-width="0.5" x1="0" x2="400" y1="80" y2="80"></line>
+<!-- Area Gradient -->
+<defs>
+<lineargradient id="areaGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#004ac6" stop-opacity="0.1"></stop>
+<stop offset="100%" stop-color="#004ac6" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,80 Q50,75 100,60 T200,40 T300,55 T400,20 L400,100 L0,100 Z" fill="url(#areaGradient)"></path>
+<!-- Main Data Line -->
+<path class="graph-line" d="M0,80 Q50,75 100,60 T200,40 T300,55 T400,20" fill="none" stroke="#004ac6" stroke-linecap="round" stroke-width="3"></path>
+<!-- Data Points -->
+<circle cx="0" cy="80" fill="#004ac6" r="3"></circle>
+<circle cx="100" cy="60" fill="#004ac6" r="3"></circle>
+<circle cx="200" cy="40" fill="#004ac6" r="3"></circle>
+<circle cx="300" cy="55" fill="#004ac6" r="3"></circle>
+<circle cx="400" cy="20" fill="#004ac6" r="4" stroke="white" stroke-width="2"></circle>
+</svg>
+</div>
+<div class="flex justify-between font-caption text-on-surface-variant">
+<span>01 Oct</span>
+<span>08 Oct</span>
+<span>15 Oct</span>
+<span>22 Oct</span>
+<span>29 Oct</span>
+</div>
+</section>
+<!-- Topic Mastery Section (Bento Grid Style) -->
+<section class="mb-8">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-h3 text-h3 text-on-surface">Topic Mastery</h3>
+<span class="text-label-md font-label-md text-primary bg-primary-fixed px-3 py-1 rounded-full">Updated 2h ago</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-unit-6">
+<!-- Subject Card 1: Strong -->
+<div class="bg-surface-container-lowest rounded-xl p-unit-4 shadow-[0_4px_15px_rgba(0,0,0,0.04)] border-l-4 border-blue-500">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="functions">functions</span>
+<h4 class="font-body-lg font-semibold text-on-surface">Advanced Calculus</h4>
+</div>
+<span class="text-label-md text-primary font-bold uppercase tracking-tighter">Strong</span>
+</div>
+<div class="mb-2">
+<div class="flex justify-between text-caption mb-1 text-on-surface-variant">
+<span>Mastery level</span>
+<span>92%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[92%]"></div>
+</div>
+</div>
+</div>
+<!-- Subject Card 2: Weak -->
+<div class="bg-surface-container-lowest rounded-xl p-unit-4 shadow-[0_4px_15px_rgba(0,0,0,0.04)] border-l-4 border-slate-300">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="neurology">neurology</span>
+<h4 class="font-body-lg font-semibold text-on-surface">Cognitive Psychology</h4>
+</div>
+<span class="text-label-md text-on-surface-variant font-bold uppercase tracking-tighter">Needs Review</span>
+</div>
+<div class="mb-2">
+<div class="flex justify-between text-caption mb-1 text-on-surface-variant">
+<span>Mastery level</span>
+<span>45%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full w-[45%]"></div>
+</div>
+</div>
+</div>
+<!-- Subject Card 3: Strong -->
+<div class="bg-surface-container-lowest rounded-xl p-unit-4 shadow-[0_4px_15px_rgba(0,0,0,0.04)] border-l-4 border-blue-500">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<h4 class="font-body-lg font-semibold text-on-surface">Data Structures</h4>
+</div>
+<span class="text-label-md text-primary font-bold uppercase tracking-tighter">Strong</span>
+</div>
+<div class="mb-2">
+<div class="flex justify-between text-caption mb-1 text-on-surface-variant">
+<span>Mastery level</span>
+<span>88%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[88%]"></div>
+</div>
+</div>
+</div>
+<!-- Subject Card 4: Weak -->
+<div class="bg-surface-container-lowest rounded-xl p-unit-4 shadow-[0_4px_15px_rgba(0,0,0,0.04)] border-l-4 border-slate-300">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="history_edu">history_edu</span>
+<h4 class="font-body-lg font-semibold text-on-surface">Modern History</h4>
+</div>
+<span class="text-label-md text-on-surface-variant font-bold uppercase tracking-tighter">Weak</span>
+</div>
+<div class="mb-2">
+<div class="flex justify-between text-caption mb-1 text-on-surface-variant">
+<span>Mastery level</span>
+<span>32%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full w-[32%]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Focus Mode Prompt Card -->
+<section class="bg-primary p-unit-6 rounded-2xl relative overflow-hidden group">
+<div class="relative z-10 flex flex-col items-start gap-4">
+<h3 class="text-on-primary font-h3 text-h3 max-w-[200px]">Ready for a Deep Work session?</h3>
+<p class="text-blue-100 font-body-md">Boost your retention by 15% with a focused 25-minute sprint.</p>
+<button class="bg-white text-primary font-label-md px-6 py-3 rounded-xl shadow-lg active:scale-95 transition-all">Start Focus Mode</button>
+</div>
+<!-- Decorative Abstract Background Element -->
+<div class="absolute -right-12 -top-12 w-64 h-64 bg-primary-container rounded-full opacity-20 blur-3xl group-hover:scale-110 transition-transform duration-500"></div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined !text-[120px] text-white" data-icon="rocket_launch">rocket_launch</span>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-white dark:bg-slate-950 fixed bottom-0 w-full z-50 border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_15px_rgba(0,0,0,0.04)]">
+<div class="flex justify-around items-center w-full px-4 py-3 pb-safe max-w-screen-md mx-auto">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-blue-500 dark:hover:text-blue-300 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-manrope text-[10px] font-semibold tracking-wide uppercase mt-1">Home</span>
+</a>
+<!-- Quiz -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-blue-500 dark:hover:text-blue-300 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span class="font-manrope text-[10px] font-semibold tracking-wide uppercase mt-1">Quiz</span>
+</a>
+<!-- Insights (Active) -->
+<a class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 rounded-xl px-3 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="insights" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-manrope text-[10px] font-semibold tracking-wide uppercase mt-1">Insights</span>
+</a>
+<!-- Alerts -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-blue-500 dark:hover:text-blue-300 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-manrope text-[10px] font-semibold tracking-wide uppercase mt-1">Alerts</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-blue-500 dark:hover:text-blue-300 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-manrope text-[10px] font-semibold tracking-wide uppercase mt-1">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>
